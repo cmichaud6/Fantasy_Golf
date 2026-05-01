@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Team Leaderboard{% endblock %}
+
+{% block content %}
+        <h1 class="mb-4 text-center">Team Leaderboard</h1>
+        
+        <div class="d-flex flex-column flex-sm-row justify-content-center gap-2 gap-sm-3 mb-4">
+            <a href="{{ url_for('index', tournament_id=current_id) }}" class="btn btn-secondary shadow-sm text-center">Back to Main Leaderboard</a>
+            <a href="{{ url_for('create_team', tournament_id=current_id) }}" class="btn btn-primary shadow-sm text-center">Draft a Team</a>
+        </div>
+        
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mx-auto fantasy-grid">
+            {% for standing in standings %}
+            <div class="col">
+                <div class="card h-100 shadow-sm overflow-hidden">
+                    <div class="card-header text-white d-flex justify-content-between align-items-center py-3 fantasy-card-header">
+                        <span class="fw-bold fs-5">#{{ loop.index }} {{ standing.user }}</span>
+                        <span class="badge rounded-pill fs-6 shadow-sm {% if standing.total_score < 0 %}bg-success{% elif standing.total_score > 0 %}bg-danger{% else %}bg-secondary{% endif %}">
+                            Total: {{ standing.display_total }}
+                        </span>
+                    </div>
+                    <div class="card-body">
+                        <h6 class="fw-bold mb-3 border-bottom pb-2 fantasy-roster-title">Team Roster</h6>
+                        <ul class="list-group list-group-flush">
+                            {% for player in standing.team %}
+                            <li class="list-group-item py-3">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="fw-medium me-2">{{ player.name }}</span>
+                                    <div class="d-flex align-items-center text-center gap-3">
+                                        <div>
+                                            <div class="small text-muted lh-1">Today</div>
+                                            <div class="fw-bold {% if player.today.startswith('-') %}text-success{% elif player.today.startswith('+') %}text-danger{% endif %}">{{ player.today | default('-') }}</div>
+                                        </div>
+                                        <div>
+                                            <div class="small text-muted lh-1">Thru</div>
+                                            <div class="fw-bold">{{ player.thru | default('-') }}</div>
+                                        </div>
+                                        <div>
+                                            <div class="small text-muted lh-1">Total</div>
+                                            <div class="fw-bold fs-5 {% if player.score_val < 0 %}text-success{% elif player.score_val > 0 %}text-danger{% endif %}">
+                                                {{ player.score }}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="col-12 text-center py-5 w-100">
+                <h4 class="text-muted">No teams drafted yet. Be the first!</h4>
+            </div>
+            {% endfor %}
+        </div>
+{% endblock %}

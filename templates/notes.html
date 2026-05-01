@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Notes{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm mx-auto mt-2" style="max-width: 800px;">
+    <div class="card-body p-4">
+        <h1 class="mb-4 text-center" style="color: var(--m3-primary);">Notes</h1>
+        
+        {% if notes %}
+            <ul class="list-group mb-4 shadow-sm">
+                {% for note in notes %}
+                    <li class="list-group-item d-flex justify-content-between align-items-start py-3">
+                        <div class="ms-2 me-auto">
+                            <div class="fs-5 mb-1">{{ note.content }}</div>
+                            <small class="text-muted"><strong>Posted:</strong> {{ note.created_at.strftime('%Y-%m-%d %H:%M') }} UTC</small>
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <div class="alert alert-secondary text-center mb-4">No notes have been added yet.</div>
+        {% endif %}
+        
+        <div class="text-center">
+            <a href="{{ url_for('index') }}" class="btn btn-secondary shadow-sm px-4">Back to Leaderboard</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

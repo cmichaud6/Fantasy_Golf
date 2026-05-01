@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PGA Leaderboard</title>
+    <!-- Load Bootstrap for quick styling -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container mt-5">
+        <h1 class="mb-4 text-center">Current PGA Leaderboard</h1>
+        
+        <!-- Tournament Selection Tabs -->
+        <ul class="nav nav-pills mb-4 justify-content-center">
+            {% for t in tournaments %}
+            <li class="nav-item">
+                <a class="nav-link {% if current_id == t.id or (not current_id and not t.id) %}active{% endif %}" 
+                   href="{% if t.id %}?tournament_id={{ t.id }}{% else %}/{% endif %}">
+                    {{ t.name }}
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+                {% if leaderboard %}
+                <table class="table table-striped table-hover">
+                    <thead class="table-dark">
+                        <tr>
+                            <th scope="col">Position</th>
+                            <th scope="col">Player</th>
+                            <th scope="col">Score</th>
+                            <th scope="col">R1</th>
+                            <th scope="col">R2</th>
+                            <th scope="col">R3</th>
+                            <th scope="col">R4</th>
+                            <th scope="col">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for player in leaderboard %}
+                        <tr>
+                            <td><strong>{{ player.position }}</strong></td>
+                            <td>{{ player.player }}</td>
+                            <td>{{ player.score }}</td>
+                            <td>{{ player.r1 }}</td>
+                            <td>{{ player.r2 }}</td>
+                            <td>{{ player.r3 }}</td>
+                            <td>{{ player.r4 }}</td>
+                            <td>{{ player.tot }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                <p class="text-muted text-end small">Data cached to ensure performance.</p>
+                {% else %}
+                <div class="alert alert-warning" role="alert">
+                    Leaderboard data is currently unavailable. Please check back later.
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>

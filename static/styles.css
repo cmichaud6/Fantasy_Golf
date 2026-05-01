@@ -1,0 +1,138 @@
+:root {
+    --m3-primary: #2E7D32; /* Fairway Green */
+    --m3-on-primary: #FFFFFF;
+    --m3-secondary-container: #C8E6C9; /* Light Grass */
+    --m3-on-secondary-container: #000000;
+    --m3-tertiary: #D4AF37; /* Masters Gold / Sand */
+    --m3-on-tertiary: #FFFFFF;
+    --m3-surface: #F9FBE7; /* Off-White / Grassy Tint */
+    --m3-surface-container: #F1F8E9;
+    --m3-on-surface: #1B5E20;
+    --m3-outline: #81C784;
+}
+body {
+    background-color: var(--m3-surface);
+    color: var(--m3-on-surface);
+    font-family: 'Roboto', sans-serif;
+}
+.card {
+    border-radius: 24px;
+    border: none;
+    background-color: var(--m3-surface-container);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+/* Buttons */
+.btn {
+    border-radius: 100px;
+    font-weight: 500;
+    padding: 10px 24px;
+    transition: all 0.2s ease;
+    border: none;
+}
+.btn-primary {
+    background-color: var(--m3-primary);
+    color: var(--m3-on-primary);
+}
+.btn-primary:hover {
+    background-color: #1B5E20; /* Darker Green */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+.btn-success {
+    background-color: var(--m3-tertiary);
+    color: var(--m3-on-tertiary);
+}
+.btn-success:hover {
+    background-color: #B5952F; /* Darker Gold */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+.btn-secondary {
+    background-color: var(--m3-secondary-container);
+    color: var(--m3-on-secondary-container);
+}
+.btn-secondary:hover {
+    background-color: #A5D6A7;
+}
+/* Tabs */
+.nav-pills .nav-link {
+    border-radius: 100px;
+    color: var(--m3-on-surface);
+    font-weight: 500;
+    padding: 8px 24px;
+    margin: 0 4px;
+}
+.nav-pills .nav-link.active {
+    background-color: var(--m3-secondary-container) !important;
+    color: var(--m3-on-secondary-container) !important;
+}
+/* Tables */
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--m3-on-surface);
+    vertical-align: middle;
+    border-radius: 6px;
+    overflow: hidden;
+}
+.table-dark {
+    --bs-table-bg: var(--m3-primary);
+    --bs-table-color: var(--m3-on-primary);
+}
+.table-dark th {
+    font-weight: 500;
+    border-bottom: none;
+}
+/* Form Inputs & Lists */
+.form-control {
+    border-radius: 12px;
+    border: 1px solid var(--m3-outline);
+    padding: 16px;
+    background-color: var(--m3-surface);
+}
+.form-control:focus {
+    border-color: var(--m3-primary);
+    box-shadow: 0 0 0 0.25rem rgba(103, 80, 164, 0.25);
+}
+.list-group {
+    padding: 4px;
+}
+.list-group-item {
+    background-color: var(--m3-surface);
+    border-radius: 12px !important;
+    margin-bottom: 8px;
+    border: 1px solid #CAC4D0;
+    transition: background-color 0.2s ease;
+    cursor: pointer;
+}
+.list-group-item:hover {
+    background-color: var(--m3-surface-container);
+}
+.badge.bg-secondary {
+    background-color: var(--m3-secondary-container) !important;
+    color: var(--m3-on-secondary-container) !important;
+    font-weight: 500;
+    font-size: 0.9em;
+    padding: 8px 12px;
+}
+/* Layout Helpers */
+.draft-card { max-width: 600px; }
+.player-list-scroll { max-height: 400px; overflow-y: auto; }
+.fantasy-grid { max-width: 1400px; }
+.fantasy-card-header { background-color: var(--m3-primary); border-bottom: none; }
+.fantasy-total-badge { background-color: var(--m3-tertiary); color: var(--m3-on-tertiary); }
+.fantasy-roster-title { color: var(--m3-on-surface); }
+.fantasy-player-score { background-color: var(--m3-secondary-container); color: var(--m3-on-secondary-container); font-size: 0.9em; padding: 6px 10px; }
+
+.sticky-footer-mobile {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--m3-surface-container);
+    padding: 1rem;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+    z-index: 100;
+    border-top: 1px solid var(--m3-outline);
+}
+/* Add space at the bottom so the sticky footer doesn't hide the last player */
+.draft-card {
+    margin-bottom: 100px !important;
+}

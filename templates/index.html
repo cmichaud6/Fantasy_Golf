@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}PGA Leaderboard{% endblock %}
+
+{% block content %}
+        <!-- Tournament Info Header -->
+        <div class="card shadow-sm mb-4 mx-auto border-0" style="background-color: var(--m3-primary); color: var(--m3-on-primary);">
+            <div class="card-body text-center py-3 py-md-4 px-2 px-md-4">
+                <h1 class="fw-bold mb-2 h3">{{ tourney_info.name }}</h1>
+                
+                <!-- Course Name Subtitle -->
+                <p class="mb-3 text-white text-opacity-75 small fw-medium text-wrap px-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" class="bi bi-geo-alt-fill me-1 mb-1" viewBox="0 0 16 16">
+                        <path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10m0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6"/>
+                    </svg>{{ tourney_info.course }}
+                </p>
+                
+                <!-- Par & Purse Pills -->
+                <div class="d-flex flex-row flex-wrap justify-content-center gap-2">
+                    <div class="badge bg-white bg-opacity-25 text-white px-3 py-2 rounded-pill shadow-sm border border-white border-opacity-25">
+                        <span class="fw-bold me-1">Par:</span> <span class="fw-normal">{{ tourney_info.par }}</span>
+                    </div>
+                    <div class="badge bg-white bg-opacity-25 text-white px-3 py-2 rounded-pill shadow-sm border border-white border-opacity-25">
+                        <span class="fw-bold me-1">Purse:</span> <span class="fw-normal">{{ tourney_info.purse }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Tournament Selection Tabs -->
+        <ul class="nav nav-pills mb-4 justify-content-center flex-column flex-sm-row gap-2 text-center">
+            {% for t in tournaments %}
+            <li class="nav-item">
+                <a class="nav-link {% if current_id == t.id or (not current_id and not t.id) %}active{% endif %}" 
+                   href="{% if t.id %}?tournament_id={{ t.id }}{% else %}/{% endif %}">
+                    {{ t.name }}
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+        
+        <!-- Fantasy App Navigation -->
+        <div class="d-flex flex-column flex-sm-row justify-content-center gap-2 gap-sm-3 mb-4">
+            <a href="{{ url_for('create_team', tournament_id=current_id) }}" class="btn btn-primary shadow-sm text-center">Draft a Team</a>
+            <a href="{{ url_for('fantasy_leaderboard', tournament_id=current_id) }}" class="btn btn-success shadow-sm text-center">View Team Standings</a>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-body p-2 p-sm-4">
+                {% if leaderboard %}
+                <div class="table-responsive">
+                <table class="table table-striped table-hover table-sm align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th scope="col" class="text-center">Pos</th>
+                            <th scope="col">Player</th>
+                            <th scope="col" class="text-center">Total Score</th>
+                            <th scope="col" class="text-center">Today</th>
+                            <th scope="col" class="text-center">Thru</th>
+                            <th scope="col" class="d-none d-sm-table-cell text-center">R1</th>
+                            <th scope="col" class="d-none d-sm-table-cell text-center">R2</th>
+                            <th scope="col" class="d-none d-sm-table-cell text-center">R3</th>
+                            <th scope="col" class="d-none d-sm-table-cell text-center">R4</th>
+                            <th scope="col" class="d-none d-sm-table-cell text-center">Total Strokes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for player in leaderboard %}
+                        <tr>
+                            <td class="text-center"><strong>{{ player.position }}</strong></td>
+                            <td class="fw-medium">{{ player.player }}</td>
+                            <td class="text-center fw-bold">{{ player.score }}</td>
+                            <td class="text-center">{{ player.today | default('-') }}</td>
+                            <td class="text-center">{{ player.thru }}</td>
+                            <td class="d-none d-sm-table-cell text-center">{{ player.r1 }}</td>
+                            <td class="d-none d-sm-table-cell text-center">{{ player.r2 }}</td>
+                            <td class="d-none d-sm-table-cell text-center">{{ player.r3 }}</td>
+                            <td class="d-none d-sm-table-cell text-center">{{ player.r4 }}</td>
+                            <td class="d-none d-sm-table-cell text-center">{{ player.tot }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                </div>
+                <p class="text-muted text-end small">Data cached to ensure performance.</p>
+                {% else %}
+                <div class="alert alert-warning" role="alert">
+                    Leaderboard data is currently unavailable. Please check back later.
+                </div>
+                {% endif %}
+            </div>
+        </div>
+{% endblock %}
